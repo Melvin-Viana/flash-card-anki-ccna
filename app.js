@@ -1,14 +1,17 @@
 // CCNA Flashcards App - Inspired by Jeremy's IT Lab
+let allCards = [];
 let cards = [];
 let currentIndex = 0;
 let isFlipped = false;
 let originalCards = [];
+let currentTopic = 'all';
 
 const cardEl = document.getElementById('card');
 const frontText = document.getElementById('frontText');
 const backText = document.getElementById('backText');
 const progressEl = document.getElementById('progress');
 const topicEl = document.getElementById('topic');
+const topicSelect = document.getElementById('topicSelect');
 const flipBtn = document.getElementById('flipBtn');
 const nextBtn = document.getElementById('nextBtn');
 const prevBtn = document.getElementById('prevBtn');
@@ -22,17 +25,44 @@ async function loadCards() {
   try {
     const res = await fetch('cards.json');
     const data = await res.json();
-    cards = data.cards || [];
-    originalCards = JSON.parse(JSON.stringify(cards));
-    if (cards.length === 0) {
+    allCards = data.cards || [];
+    originalCards = JSON.parse(JSON.stringify(allCards));
+    if (allCards.length === 0) {
       showEmpty();
       return;
     }
-    showCard(0);
+    populateTopics();
+    filterByTopic('all');
   } catch (err) {
     console.error(err);
     showEmpty('Failed to load cards. Make sure cards.json is present.');
   }
+}
+
+function populateTopics() {
+  const topics = [...new Set(allCards.map(c => c.topic || 'General'))].sort();
+  topicSelect.innerHTML = '<option value="all">All Topics</option>';
+  topics.forEach(topic => {
+    const opt = document.createElement('option');
+    opt.value = topic;
+    opt.textContent = topic;
+    topicSelect.appendChild(opt);
+  });
+}
+
+function filterByTopic(topic) {
+  currentTopic = topic;
+  if (topic === 'all') {
+    cards = JSON.parse(JSON.stringify(allCards));
+  } else {
+    cards = allCards.filter(c => (c.topic || 'General') === topic);
+  }
+  currentIndex = 0;
+  if (cards.length === 0) {
+    showEmpty(`No cards for topic: ${topic}`);
+    return;
+  }
+  showCard(0);
 }
 
 function showEmpty(msg = 'No cards loaded.') {
@@ -81,7 +111,7 @@ function shuffleCards() {
 
 function markKnown() {
   if (cards.length <= 1) {
-    alert('Last card! Reset to continue.');
+    alert('Last card in this topic! Switch topics or reset.');
     return;
   }
   cards.splice(currentIndex, 1);
@@ -90,8 +120,9 @@ function markKnown() {
 }
 
 function resetCards() {
-  cards = JSON.parse(JSON.stringify(originalCards));
-  showCard(0);
+  allCards = JSON.parse(JSON.stringify(originalCards));
+  populateTopics();
+  filterByTopic(currentTopic);
 }
 
 function handleImport(event) {
@@ -130,9 +161,10 @@ function handleImport(event) {
         return;
       }
 
-      cards = imported;
-      originalCards = JSON.parse(JSON.stringify(cards));
-      showCard(0);
+      allCards = imported;
+      originalCards = JSON.parse(JSON.stringify(allCards));
+      populateTopics();
+      filterByTopic('all');
       alert(`Imported ${imported.length} cards!`);
     } catch (err) {
       alert('Invalid JSON file.');
@@ -152,10 +184,11 @@ shuffleBtn.addEventListener('click', shuffleCards);
 knownBtn.addEventListener('click', markKnown);
 resetBtn.addEventListener('click', resetCards);
 importFile.addEventListener('change', handleImport);
+topicSelect.addEventListener('change', (e) => filterByTopic(e.target.value));
 
 // Keyboard
 document.addEventListener('keydown', (e) => {
-  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
   
   switch (e.code) {
     case 'Space':
