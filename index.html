@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jeremy's IT Lab • CCNA Flashcards</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">⚡</span>
+        <div>
+          <h1>CCNA Flashcards</h1>
+          <p class="subtitle">Inspired by Jeremy's IT Lab</p>
+        </div>
+      </div>
+      <div class="stats">
+        <span id="progress">1 / 40</span>
+        <span id="topic" class="topic-badge">Network Devices</span>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="card-container" id="cardContainer">
+        <div class="card" id="card">
+          <div class="card-face card-front" id="cardFront">
+            <div class="card-label">Question</div>
+            <div class="card-text" id="frontText"></div>
+          </div>
+          <div class="card-face card-back" id="cardBack">
+            <div class="card-label">Answer</div>
+            <div class="card-text" id="backText"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn btn-secondary" id="prevBtn" title="Previous (←)">← Prev</button>
+        <button class="btn btn-primary" id="flipBtn">Flip Card <span class="key">Space</span></button>
+        <button class="btn btn-secondary" id="nextBtn" title="Next (→)">Next →</button>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-ghost" id="shuffleBtn">🔀 Shuffle</button>
+        <button class="btn btn-ghost" id="knownBtn">✅ Known</button>
+        <button class="btn btn-ghost" id="resetBtn">🔄 Reset</button>
+        <label class="btn btn-ghost file-label">
+          📂 Import JSON
+          <input type="file" id="importFile" accept=".json" hidden>
+        </label>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Keyboard: <kbd>Space</kbd> flip • <kbd>←</kbd> prev • <kbd>→</kbd> next • <kbd>S</kbd> shuffle</p>
+      <p class="note">Sample deck based on public Jeremy's IT Lab style cards. Import your own Anki-exported JSON to study the full set.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
