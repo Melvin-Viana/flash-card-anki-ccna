@@ -1,0 +1,21 @@
+{
+  "title": "Jeremy's IT Lab CCNA Flashcards",
+  "description": "Sample cards inspired by Jeremy's IT Lab CCNA Anki decks. For the full official decks, visit Jeremy's IT Lab YouTube or AnkiWeb.",
+  "cards": [
+    {"front": "A [...] has many network interfaces for end hosts to connect to.", "back": "switch", "topic": "Network Devices"},
+    {"front": "A [...] monitors and controls network traffic based on configured rules.", "back": "firewall", "topic": "Network Devices"},
+    {"front": "What kind of network device is a Cisco ASA?", "back": "Firewall", "topic": "Network Devices"},
+    {"front": "What kind of network device is a Cisco Catalyst?", "back": "Switch", "topic": "Network Devices"},
+    {"front": "What kind of network device is a Cisco ISR?", "back": "Router", "topic": "Network Devices"},
+    {"front": "Routers have [...] network interfaces than switches.", "back": "fewer", "topic": "Network Devices"},
+    {"front": "A [...] is used to send data over the Internet.", "back": "router", "topic": "Network Devices"},
+    {"front": "What does OSI stand for?", "back": "Open Systems Interconnection", "topic": "OSI Model"},
+    {"front": "How many layers are in the OSI model?", "back": "7", "topic": "OSI Model"},
+    {"front": "IPv6 unique local addresses begin with [2 hexadecimal digits].", "back": "FD", "topic": "IPv6"},
+    {"front": "What does SLAAC stand for?", "back": "Stateless Address Auto-configuration", "topic": "IPv6"},
+    {"front": "When a switch receives an untagged frame on a trunk port, it assumes the frame belongs to the [...] VLAN.", "back": "native", "topic": "VLANs"},
+    {"front": "HTTP Response code 404 = [...]", "back": "Not Found", "topic": "HTTP"},
+    {"front": "What is the default time zone on Cisco devices?", "back": "UTC (Coordinated Universal Time)", "topic": "Cisco IOS"},
+    {"front": "What does LAN stand for?", "back": "Local Area Network", "topic": "Basics"}
+  ]
+}
